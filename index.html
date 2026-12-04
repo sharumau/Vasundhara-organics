@@ -1,264 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Vasundhara Organics — fresh microgreens and oyster mushrooms for homes, cafés, restaurants and hotels in Pune.">
-  <title>Vasundhara Organics | Fresh Microgreens & Oyster Mushrooms</title>
-  <style>
-    :root {
-      --forest: #174d35;
-      --leaf: #4f8b45;
-      --mint: #eaf4e7;
-      --cream: #fbf8ef;
-      --gold: #e6b84b;
-      --ink: #243329;
-      --muted: #647268;
-      --white: #fff;
-      --shadow: 0 14px 35px rgba(24, 65, 42, .10);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--ink);
-      background: var(--cream);
-      line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
-    .container { width: min(1120px, 92%); margin: auto; }
-    header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(251,248,239,.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid #e7eadf;
-    }
-    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--forest); font-size: 1.15rem; }
-    .brand-mark { width: 40px; height: 40px; border-radius: 50% 50% 50% 8px; background: var(--leaf); color: white; display:grid; place-items:center; font-size: 1.25rem; transform: rotate(-8deg); }
-    .brand-mark span { transform: rotate(8deg); }
-    .nav-links { display:flex; align-items:center; gap: 24px; font-size:.94rem; color:#425449; }
-    .nav-links a:hover { color: var(--leaf); }
-    .menu-toggle { display:none; border:0; background:transparent; font-size:1.6rem; color:var(--forest); cursor:pointer; }
-    .btn {
-      display:inline-flex; align-items:center; justify-content:center; gap:8px;
-      padding: 13px 21px; border-radius: 999px; font-weight:700;
-      border: 2px solid var(--leaf); background:var(--leaf); color:white;
-      cursor:pointer; transition:.2s ease;
-    }
-    .btn:hover { transform:translateY(-2px); background:var(--forest); border-color:var(--forest); }
-    .btn-outline { background:transparent; color:var(--forest); border-color:#9ab58f; }
-    .btn-outline:hover { color:white; }
-    .hero {
-      padding: 76px 0 70px;
-      background: radial-gradient(circle at 82% 20%, #d9e9cf 0, transparent 28%), linear-gradient(120deg,#f6f5e9,#eaf3e5);
-      overflow:hidden;
-    }
-    .hero-grid { display:grid; grid-template-columns:1.08fr .92fr; align-items:center; gap:48px; }
-    .eyebrow { color:var(--leaf); text-transform:uppercase; letter-spacing:2px; font-size:.78rem; font-weight:800; }
-    h1 { color:var(--forest); font-size:clamp(2.5rem,5vw,4.5rem); line-height:1.05; margin:14px 0 20px; letter-spacing:-1.8px; }
-    .hero p { max-width:570px; color:#526358; font-size:1.08rem; margin-bottom:28px; }
-    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
-    .hero-art { min-height:390px; position:relative; display:grid; place-items:center; }
-    .hero-circle { width:min(390px,85vw); aspect-ratio:1; border-radius:50%; background:linear-gradient(145deg,#d4e7c7,#9fc38e); display:grid; place-items:center; box-shadow:var(--shadow); }
-    .hero-circle img { width:100%; height:100%; object-fit:cover; border-radius:50%; border:12px solid rgba(255,255,255,.55); }
-    .floating-note { position:absolute; right:0; bottom:28px; background:white; padding:15px 20px; border-radius:18px; box-shadow:var(--shadow); font-weight:700; color:var(--forest); }
-    section { padding:76px 0; }
-    .section-head { max-width:690px; margin:0 auto 38px; text-align:center; }
-    .section-head h2 { color:var(--forest); font-size:clamp(2rem,3.5vw,2.8rem); line-height:1.15; margin:10px 0 12px; }
-    .section-head p { color:var(--muted); margin:0; }
-    .products { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
-    .product-card { background:white; border-radius:22px; overflow:hidden; box-shadow:var(--shadow); border:1px solid #edf0e8; }
-    .product-card img { width:100%; height:215px; object-fit:cover; display:block; background:#e7efdf; }
-    .product-body { padding:22px; }
-    .product-body h3 { color:var(--forest); margin:0 0 8px; font-size:1.25rem; }
-    .product-body p { color:var(--muted); margin:0 0 18px; font-size:.95rem; }
-    .tag { display:inline-block; background:var(--mint); color:var(--forest); padding:5px 10px; border-radius:30px; font-size:.76rem; font-weight:700; margin-bottom:12px; }
-    .soft { background:var(--mint); }
-    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
-    .two-col img { width:100%; height:350px; object-fit:cover; border-radius:24px; box-shadow:var(--shadow); }
-    h2 { color:var(--forest); }
-    .check-list { padding:0; list-style:none; margin:22px 0 28px; }
-    .check-list li { margin:11px 0; color:#4d5e52; }
-    .check-list li::before { content:"✓"; color:var(--leaf); font-weight:900; margin-right:10px; }
-    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-    .step { background:white; border-radius:20px; padding:25px; box-shadow:var(--shadow); }
-    .step-num { width:38px; height:38px; display:grid; place-items:center; background:var(--gold); border-radius:50%; color:#453715; font-weight:800; }
-    .step h3 { color:var(--forest); margin:14px 0 6px; }
-    .cta { background:var(--forest); color:white; text-align:center; padding:65px 20px; }
-    .cta h2 { color:white; font-size:clamp(2rem,4vw,2.8rem); margin:0 0 12px; }
-    .cta p { color:#dce9dd; max-width:620px; margin:0 auto 25px; }
-    .cta .btn { background:var(--gold); border-color:var(--gold); color:#26351f; }
-    .cta .btn:hover { background:#f0c967; border-color:#f0c967; }
-    footer { background:#102f22; color:#dce9dd; padding:28px 0; }
-    .footer-row { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; font-size:.9rem; }
-    .small { font-size:.82rem; color:#aebfb1; }
-    @media (max-width: 820px) {
-      .hero-grid,.two-col { grid-template-columns:1fr; }
-      .hero-art { min-height:300px; }
-      .products { grid-template-columns:repeat(2,1fr); }
-      .nav-links { display:none; position:absolute; top:76px; left:0; right:0; padding:20px 5%; background:var(--cream); flex-direction:column; align-items:flex-start; border-bottom:1px solid #e7eadf; }
-      .nav-links.open { display:flex; }
-      .menu-toggle { display:block; }
-      .nav .nav-cta { display:none; }
-    }
-    @media (max-width: 560px) {
-      section { padding:58px 0; }
-      .products,.steps { grid-template-columns:1fr; }
-      .hero { padding:55px 0; }
-      .hero-art { min-height:250px; }
-      .floating-note { right:2px; bottom:4px; font-size:.85rem; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vasundhara Organics | Fresh Microgreens & Mushrooms</title>
+<meta name="description" content="Fresh microgreens and mushrooms from Vasundhara Organics, Hinjawadi, Pune. Enquire for home and food-service supply.">
+<style>
+:root{--green:#245b3b;--leaf:#6f9d55;--cream:#fbf8ef;--ink:#26352b;--gold:#e9b949}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #183b2515}
+.nav{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-size:1.25rem;font-weight:800;color:var(--green)}nav a{color:var(--ink);text-decoration:none;margin:0 9px;font-weight:600;font-size:.95rem}
+.hero{background:linear-gradient(90deg,#153b2bdc,#153b2b55),url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1800&q=85') center/cover;min-height:430px;display:flex;align-items:center;color:#fff}
+.hero-inner{max-width:1120px;margin:auto;padding:70px 24px;width:100%}.hero h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.08;max-width:700px;margin:0 0 15px}.hero p{font-size:1.15rem;max-width:600px}
+.btn{display:inline-block;background:var(--gold);color:#26352b;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:800;border:0;cursor:pointer;margin:6px 8px 6px 0}
+.btn.green{background:var(--green);color:#fff}.section{max-width:1120px;margin:auto;padding:58px 22px}.section h2{text-align:center;color:var(--green);font-size:2rem;margin:0 0 10px}.intro{text-align:center;max-width:720px;margin:0 auto 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 5px 22px #183b2512;display:flex;flex-direction:column}
+.card img{width:100%;height:190px;object-fit:cover;background:#e8eee5}
+.card-body{padding:18px;display:flex;flex-direction:column;flex:1}.card h3{color:var(--green);margin:0 0 5px}.price{font-weight:800;color:#9a6811;margin:4px 0 12px}.card p{margin:4px 0 12px}.card button{margin-top:auto;align-self:flex-start}
+.pill{display:inline-block;background:#edf4e8;color:var(--green);border-radius:20px;padding:4px 10px;font-size:.8rem;font-weight:700}
+.feature{background:#edf3e8}.contact{background:#1f4c32;color:white}.contact h2{color:white}.contact a{color:#ffe39b}
+footer{text-align:center;background:#173b29;color:#fff;padding:22px}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal-box{background:#fff;max-width:560px;width:100%;border-radius:18px;padding:24px;max-height:85vh;overflow:auto;position:relative}.close{position:absolute;right:15px;top:10px;border:0;background:none;font-size:1.7rem;cursor:pointer}.modal-box h3{color:var(--green);margin-top:0}.modal-box ul{padding-left:20px}.note{font-size:.88rem;color:#5c665e}
+@media(max-width:650px){nav{width:100%}nav a{display:inline-block;margin:5px}.hero{min-height:360px}}
+</style>
 </head>
 <body>
-  <!-- Contact details and WhatsApp number are configured below. -->
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#home" aria-label="Vasundhara Organics home">
-        <span class="brand-mark"><span>V</span></span>
-        <span>Vasundhara Organics</span>
-      </a>
-      <button class="menu-toggle" aria-label="Open menu" onclick="toggleMenu()">☰</button>
-      <nav class="nav-links" id="navLinks">
-        <a href="#home" onclick="closeMenu()">Home</a>
-        <a href="#products" onclick="closeMenu()">Our Menu</a>
-        <a href="#about" onclick="closeMenu()">About</a>
-        <a href="#partnership" onclick="closeMenu()">For Cafés & Hotels</a>
-        <a href="#contact" onclick="closeMenu()">Contact</a>
-      </nav>
-      <a class="btn nav-cta" href="#contact">Enquire Now</a>
-    </div>
-  </header>
+<header><div class="nav">
+  <div class="brand">🌱 Vasundhara Organics</div>
+  <nav>
+    <a href="#home">Home</a><a href="#products">Microgreens</a><a href="#mushrooms">Mushrooms</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+<section class="hero" id="home"><div class="hero-inner">
+  <span class="pill">Fresh • Local • Carefully Grown</span>
+  <h1>Fresh Microgreens. Healthy Choices. Sustainable Growing.</h1>
+  <p>Freshly harvested microgreens and mushrooms for homes, cafés, restaurants and hotels in Pune.</p>
+  <a class="btn" href="#products">Explore Products</a><a class="btn green" href="https://wa.me/919834641071?text=Hello%20Vasundhara%20Organics%2C%20I%20would%20like%20to%20enquire." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+</div></section>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">Fresh • Local • Naturally Grown</div>
-          <h1>Fresh greens.<br>Better plates.</h1>
-          <p>Freshly harvested microgreens and oyster mushrooms for homes, cafés, restaurants and hotels in Pune. Bring colour, flavour and variety to everyday meals and creative menus.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#products">Explore Our Menu <span>→</span></a>
-            <a class="btn btn-outline" href="#contact">Request a Sample</a>
-          </div>
-        </div>
-        <div class="hero-art">
-          <div class="hero-circle">
-            <img src="https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&fit=crop&w=900&q=85" alt="Fresh green leaves and vegetables">
-          </div>
-          <div class="floating-note">Grown with care in Pune 🌱</div>
-        </div>
-      </div>
-    </section>
+<section class="section" id="products">
+  <h2>Our Fresh Microgreens</h2>
+  <p class="intro">Choose a product to view a short nutrition note. Nutrient levels vary with seed variety, growing conditions and harvest stage.</p>
+  <div class="grid">
+    <article class="card"><img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=900&q=80" alt="Fresh radish microgreens"><div class="card-body"><h3>Radish Microgreens</h3><span class="price">₹85 / 50 g</span><p>Peppery flavour for salads, sandwiches and bowls.</p><button class="btn green" onclick="showInfo('radish')">Nutrition & details</button></div></article>
+    <article class="card"><img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=80" alt="Fresh sunflower microgreens"><div class="card-body"><h3>Sunflower Microgreens</h3><span class="price">₹75 / 50 g</span><p>Crunchy shoots with a mild, nutty taste.</p><button class="btn green" onclick="showInfo('sunflower')">Nutrition & details</button></div></article>
+    <article class="card"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80" alt="Fresh pea shoots"><div class="card-body"><h3>Pea Shoots</h3><span class="price">₹85 / 50 g</span><p>Fresh, tender shoots for wraps and stir-fries.</p><button class="btn green" onclick="showInfo('pea')">Nutrition & details</button></div></article>
+    <article class="card"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80" alt="Broccoli microgreens and fresh greens"><div class="card-body"><h3>Broccoli Microgreens</h3><span class="price">₹110 / 50 g</span><p>Mild flavour that pairs well with salads and sandwiches.</p><button class="btn green" onclick="showInfo('broccoli')">Nutrition & details</button></div></article>
+    <article class="card"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80" alt="Mixed microgreen salad bowl"><div class="card-body"><h3>Mixed Microgreens Bowl</h3><span class="price">₹90 / 50 g</span><p>A colourful mix for salads, smoothie bowls and garnishing.</p><button class="btn green" onclick="showInfo('mixed')">Nutrition & details</button></div></article>
+    <article class="card"><img src="https://images.unsplash.com/photo-1504545102780-26774c1bb073?auto=format&fit=crop&w=900&q=80" alt="Fresh mustard greens"><div class="card-body"><h3>Mustard Microgreens</h3><span class="price">₹70 / 50 g</span><p>A bold, peppery addition to sandwiches and salads.</p><button class="btn green" onclick="showInfo('mustard')">Nutrition & details</button></div></article>
+  </div>
+</section>
 
-    <section id="products">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Our menu</div>
-          <h2>Fresh picks for your table</h2>
-          <p>Choose from vibrant microgreens and fresh oyster mushrooms. Availability may vary with the growing and harvest cycle.</p>
-        </div>
-        <div class="products">
-          <article class="product-card">
-            <img src="https://images.unsplash.com/photo-1515543904379-3d7576436a31?auto=format&fit=crop&w=900&q=85" alt="Fresh radish microgreens">
-            <div class="product-body"><span class="tag">Microgreens</span><h3>Radish Microgreens</h3><p>Peppery flavour and crisp texture. A lively garnish for salads, sandwiches and bowls.</p><a class="btn btn-outline" href="#contact">Enquire</a></div>
-          </article>
-          <article class="product-card">
-            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85" alt="Fresh sunflower greens">
-            <div class="product-body"><span class="tag">Microgreens</span><h3>Sunflower Microgreens</h3><p>Fresh, crunchy shoots with a mild nutty taste for salads, wraps and breakfast plates.</p><a class="btn btn-outline" href="#contact">Enquire</a></div>
-          </article>
-          <article class="product-card">
-            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=85" alt="Fresh pea shoots in a salad">
-            <div class="product-body"><span class="tag">Microgreens</span><h3>Pea Shoots</h3><p>Tender green shoots with a sweet, fresh taste. Great for salads, stir-fries and garnishing.</p><a class="btn btn-outline" href="#contact">Enquire</a></div>
-          </article>
-          <article class="product-card">
-            <img src="https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=900&q=85" alt="Fresh broccoli microgreens">
-            <div class="product-body"><span class="tag">Microgreens</span><h3>Broccoli Microgreens</h3><p>Mild flavour and delicate texture, suitable for salads, smoothies and sandwich toppings.</p><a class="btn btn-outline" href="#contact">Enquire</a></div>
-          </article>
-          <article class="product-card">
-            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=85" alt="Mixed fresh salad greens">
-            <div class="product-body"><span class="tag">Microgreens</span><h3>Mixed Microgreens</h3><p>A colourful mix selected for flavour, texture and visual appeal. Ideal for chef specials.</p><a class="btn btn-outline" href="#contact">Enquire</a></div>
-          </article>
-          <article class="product-card">
-            <img src="https://images.unsplash.com/photo-1504545102780-26774c1bb073?auto=format&fit=crop&w=900&q=85" alt="Fresh oyster mushrooms">
-            <div class="product-body"><span class="tag">Mushrooms</span><h3>Oyster Mushrooms</h3><p>Fresh oyster mushrooms with a delicate texture, suited to sautés, curries, pasta and soups.</p><a class="btn btn-outline" href="#contact">Enquire</a></div>
-          </article>
-        </div>
-      </div>
-    </section>
+<section class="section feature" id="mushrooms">
+  <h2>Fresh Mushrooms</h2><p class="intro">Mushroom availability and pack sizes can be confirmed when you enquire.</p>
+  <div class="grid">
+    <article class="card"><img src="https://images.unsplash.com/photo-1504545102780-26774c1bb073?auto=format&fit=crop&w=900&q=80" alt="Fresh white button mushrooms"><div class="card-body"><h3>Button Mushrooms</h3><p>Versatile mushrooms for curries, pizzas, pasta and stir-fries.</p><a class="btn green" href="https://wa.me/919834641071?text=Please%20share%20button%20mushroom%20availability%20and%20price." target="_blank" rel="noopener">Enquire for price</a></div></article>
+    <article class="card"><img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=900&q=80" alt="Fresh oyster mushrooms"><div class="card-body"><h3>Oyster Mushrooms</h3><p>Tender mushrooms suited to sautéing, soups and many Indian dishes.</p><a class="btn green" href="https://wa.me/919834641071?text=Please%20share%20oyster%20mushroom%20availability%20and%20price." target="_blank" rel="noopener">Enquire for price</a></div></article>
+  </div>
+</section>
 
-    <section class="soft" id="about">
-      <div class="container two-col">
-        <div>
-          <div class="eyebrow">About us</div>
-          <h2>Small harvests. Thoughtful food.</h2>
-          <p>Vasundhara Organics is a growing food venture focused on fresh microgreens and oyster mushrooms. Our goal is to make interesting, fresh produce easier for households and food businesses to source.</p>
-          <ul class="check-list">
-            <li>Freshly harvested products, subject to availability</li>
-            <li>Options for home orders and food-service requirements</li>
-            <li>Product formats and supply schedules discussed with each customer</li>
-            <li>A focus on careful growing, handling and responsible practices</li>
-          </ul>
-          <a class="btn" href="#contact">Talk to Us</a>
-        </div>
-        <img src="https://images.unsplash.com/photo-1498830789255-9f20a9d4c7a5?auto=format&fit=crop&w=1000&q=85" alt="Fresh vegetables arranged on a table">
-      </div>
-    </section>
+<section class="section" id="about"><h2>About Vasundhara Organics</h2><p class="intro">We aim to make fresh, locally grown greens and mushrooms accessible to households and food-service partners. We welcome enquiries from cafés, restaurants, hotels and local customers.</p></section>
+<section class="section contact" id="contact"><h2>Contact & Orders</h2><p class="intro">Ask about current harvest, pack sizes, weekly supply and café/hotel partnerships.</p>
+  <p><strong>Address:</strong> Wing A, Beverly Hills Society, Bhatewara Nagar, Hinjawadi, Pune, Maharashtra 411057</p>
+  <p><strong>Phone:</strong> <a href="tel:+919834641071">+91 98346 41071</a></p>
+  <p><strong>Email:</strong> <a href="mailto:sharvarik1331999@gmail.com">sharvarik1331999@gmail.com</a></p>
+  <a class="btn" href="https://wa.me/919834641071?text=Hello%20Vasundhara%20Organics" target="_blank" rel="noopener">WhatsApp Us</a>
+</section>
+<footer>© 2026 Vasundhara Organics • Hinjawadi, Pune</footer>
 
-    <section id="partnership">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">For cafés, restaurants & hotels</div>
-          <h2>A simple supply partnership</h2>
-          <p>Tell us what your kitchen needs. We can discuss sample packs, product combinations, pack sizes and a suitable delivery schedule.</p>
-        </div>
-        <div class="steps">
-          <div class="step"><div class="step-num">1</div><h3>Share your requirement</h3><p>Tell us the products, approximate quantity and preferred delivery days.</p></div>
-          <div class="step"><div class="step-num">2</div><h3>Review a sample</h3><p>Request a sample to assess freshness, flavour, size and suitability for your menu.</p></div>
-          <div class="step"><div class="step-num">3</div><h3>Plan regular supply</h3><p>Confirm pricing, order quantity and delivery arrangements before starting regular orders.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta" id="contact">
-      <div class="container">
-        <div class="eyebrow" style="color:#d7e9bd">Let's connect</div>
-        <h2>Would you like to try our fresh produce?</h2>
-        <p>Contact Vasundhara Organics for product availability, current prices, sample requests and café or hotel supply enquiries.</p>
-        <a class="btn" id="whatsappButton" href="#" target="_blank" rel="noopener">Enquire on WhatsApp ↗</a>
-        <div class="contact-details" style="margin:24px auto 0;max-width:680px;display:grid;gap:9px;color:#e5efe5">
-          <p><strong>Address:</strong> Wing A, Beverly Hills Society, Bhatewara Nagar, Hinjawadi, Pune, Maharashtra 411057</p>
-          <p><strong>Phone:</strong> <a href="tel:+919834641071">+91 98346 41071</a></p>
-          <p><strong>Email:</strong> <a href="mailto:sharvarik1331999@gmail.com">sharvarik1331999@gmail.com</a></p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-row">
-      <div><strong>Vasundhara Organics</strong><div class="small">Fresh Microgreens. Healthy Choices. Sustainable Growing.</div></div>
-      <div class="small">© <span id="year"></span> Vasundhara Organics. All rights reserved.</div>
-    </div>
-  </footer>
-
-  <script>
-    // WhatsApp contact number: India country code + mobile number, digits only.
-    const WHATSAPP_NUMBER = "919834641071";
-    const message = "Hello Vasundhara Organics, I would like to know about your microgreens and oyster mushrooms, prices and availability.";
-    const whatsappButton = document.getElementById("whatsappButton");
-    if (WHATSAPP_NUMBER !== "YOUR_WHATSAPP_NUMBER") {
-      whatsappButton.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
-    } else {
-      whatsappButton.href = "mailto:?subject=" + encodeURIComponent("Vasundhara Organics enquiry") +
-        "&body=" + encodeURIComponent(message + "\nPlease add your business email or WhatsApp number to the website code.");
-      whatsappButton.title = "Add your WhatsApp number in the code to enable WhatsApp ordering";
-    }
-    document.getElementById("year").textContent = new Date().getFullYear();
-    function toggleMenu() { document.getElementById("navLinks").classList.toggle("open"); }
-    function closeMenu() { document.getElementById("navLinks").classList.remove("open"); }
-  </script>
-</body>
-</html>
+<div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeInfo()">
+ <div class="modal-box"><button class="close" onclick="closeInfo()" aria-label="Close">&times;</button><h3 id="modalTitle"></h3><div id="modalContent"></div><p class="note">Nutrition notes are general information from published food-composition research. They are not laboratory results for this business's harvest and should not be interpreted as medical advice.</p></div>
+</div>
+<script>
+const info={
+ radish:{title:"Radish microgreens",html:"<p><b>Nutrition note:</b> Published studies report vitamin C, vitamin E and beta-carotene in radish microgreens. They also provide plant pigments and other bioactive compounds.</p><ul><li>Flavour: peppery and crisp</li><li>Try in: salads, sandwiches, wraps and garnishes</li><li>Indicative price: ₹85 per 50 g</li></ul>"},
+ sunflower:{title:"Sunflower microgreens",html:"<p><b>Nutrition note:</b> Sunflower microgreens provide vitamin C and minerals. One comparative study reported relatively high calcium content among the varieties examined.</p><ul><li>Flavour: mild, nutty and crunchy</li><li>Try in: salads, toast, wraps and bowls</li><li>Indicative price: ₹75 per 50 g</li></ul>"},
+ pea:{title:"Pea shoots",html:"<p><b>Nutrition note:</b> Pea shoots contain vitamin C and minerals. A comparative study reported relatively high phosphorus and copper among the varieties it tested.</p><ul><li>Flavour: fresh and mildly sweet</li><li>Try in: salads, stir-fries, soups and wraps</li><li>Indicative price: ₹85 per 50 g</li></ul>"},
+ broccoli:{title:"Broccoli microgreens",html:"<p><b>Nutrition note:</b> Broccoli microgreens contain phenolic compounds and glucosinolate-related plant compounds. Their composition varies with cultivar and growing conditions.</p><ul><li>Flavour: mild, fresh and slightly peppery</li><li>Try in: salads, sandwiches and smoothie bowls</li><li>Indicative price: ₹110 per 50 g</li></ul>"},
+ mixed:{title:"Mixed microgreens bowl",html:"<p><b>Nutrition note:</b> A mixed bowl combines different plant varieties, so it can provide a broader mix of vitamins, minerals, fibre and naturally occurring plant compounds. Exact amounts depend on the blend.</p><ul><li>Flavour: varied, crisp and colourful</li><li>Try in: salad bowls, sandwiches, soups and garnishing</li><li>Indicative price: ₹90 per 50 g</li></ul>"},
+ mustard:{title:"Mustard microgreens",html:"<p><b>Nutrition note:</b> Mustard belongs to the Brassicaceae family and contains glucosinolate-related compounds. Nutrient and phytochemical levels vary by variety and harvest stage.</p><ul><li>Flavour: bold and peppery</li><li>Try in: salads, wraps, sandwiches and garnishing</li><li>Indicative price: ₹70 per 50 g</li></ul>"}
+};
+function showInfo(key){const item=info[key];document.getElementById("modalTitle").textContent=item.title;document.getElementById("modalContent").innerHTML=item.html;document.getElementById("infoModal").classList.add("show");}
+function closeInfo(){document.getElementById("infoModal").classList.remove("show");}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeInfo()});
+</script>
+</body></html>
