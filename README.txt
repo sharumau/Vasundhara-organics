@@ -1,7 +1,19 @@
 VASUNDHARA ORGANICS WEBSITE
-1. Upload index.html to the root of your GitHub Pages repository, replacing the old file.
-2. Commit the change. GitHub Pages will publish the update automatically.
-3. Product photos currently load from Unsplash image URLs and require internet access.
-4. To use your own photos: upload them to an /images folder in the repository and replace the relevant image src URL with images/your-photo.jpg.
-5. Prices shown are proposed indicative prices; confirm your growing, packaging, labour, wastage and delivery costs before quoting customers.
-6. Nutrition notes are general published-research context, not verified lab results for your own harvest.
+
+Files:
+- index.html: website homepage and all sections
+- images/: your uploaded photographs, each used at most once in the page
+
+To preview:
+1. Extract this ZIP.
+2. Open index.html in Chrome or another browser.
+
+To publish free with GitHub Pages:
+1. Create/sign in to GitHub.
+2. Create a public repository (for example, vasundhara-organics).
+3. Upload index.html and the complete images folder, preserving the folder structure.
+4. Open repository Settings > Pages.
+5. Under Build and deployment, select Deploy from a branch, choose main and /(root), then Save.
+6. Wait for the published website link to appear in the Pages section.
+
+Update the website by editing index.html and uploading the changed file(s) to the same repository.

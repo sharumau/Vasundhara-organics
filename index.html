@@ -11,7 +11,7 @@
 header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #183b2515}
 .nav{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .brand{font-size:1.25rem;font-weight:800;color:var(--green)}nav a{color:var(--ink);text-decoration:none;margin:0 9px;font-weight:600;font-size:.95rem}
-.hero{background:linear-gradient(90deg,#153b2bdc,#153b2b55),url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1800&q=85') center/cover;min-height:430px;display:flex;align-items:center;color:#fff}
+.hero{background:linear-gradient(90deg,#153b2bdc,#153b2b55),url('images/sunflower-banner.jpeg') center/cover;min-height:430px;display:flex;align-items:center;color:#fff}
 .hero-inner{max-width:1120px;margin:auto;padding:70px 24px;width:100%}.hero h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.08;max-width:700px;margin:0 0 15px}.hero p{font-size:1.15rem;max-width:600px}
 .btn{display:inline-block;background:var(--gold);color:#26352b;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:800;border:0;cursor:pointer;margin:6px 8px 6px 0}
 .btn.green{background:var(--green);color:#fff}.section{max-width:1120px;margin:auto;padding:58px 22px}.section h2{text-align:center;color:var(--green);font-size:2rem;margin:0 0 10px}.intro{text-align:center;max-width:720px;margin:0 auto 30px}
@@ -30,7 +30,7 @@ footer{text-align:center;background:#173b29;color:#fff;padding:22px}
 <header><div class="nav">
   <div class="brand">🌱 Vasundhara Organics</div>
   <nav>
-    <a href="#home">Home</a><a href="#products">Microgreens</a><a href="#mushrooms">Mushrooms</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#products">Microgreens</a><a href="#mushrooms">Mushrooms</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
 </div></header>
 <section class="hero" id="home"><div class="hero-inner">
@@ -44,20 +44,29 @@ footer{text-align:center;background:#173b29;color:#fff;padding:22px}
   <h2>Our Fresh Microgreens</h2>
   <p class="intro">Choose a product to view a short nutrition note. Nutrient levels vary with seed variety, growing conditions and harvest stage.</p>
   <div class="grid">
-    <article class="card"><img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=900&q=80" alt="Fresh radish microgreens"><div class="card-body"><h3>Radish Microgreens</h3><span class="price">₹85 / 50 g</span><p>Peppery flavour for salads, sandwiches and bowls.</p><button class="btn green" onclick="showInfo('radish')">Nutrition & details</button></div></article>
-    <article class="card"><img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=80" alt="Fresh sunflower microgreens"><div class="card-body"><h3>Sunflower Microgreens</h3><span class="price">₹75 / 50 g</span><p>Crunchy shoots with a mild, nutty taste.</p><button class="btn green" onclick="showInfo('sunflower')">Nutrition & details</button></div></article>
-    <article class="card"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80" alt="Fresh pea shoots"><div class="card-body"><h3>Pea Shoots</h3><span class="price">₹85 / 50 g</span><p>Fresh, tender shoots for wraps and stir-fries.</p><button class="btn green" onclick="showInfo('pea')">Nutrition & details</button></div></article>
-    <article class="card"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80" alt="Broccoli microgreens and fresh greens"><div class="card-body"><h3>Broccoli Microgreens</h3><span class="price">₹110 / 50 g</span><p>Mild flavour that pairs well with salads and sandwiches.</p><button class="btn green" onclick="showInfo('broccoli')">Nutrition & details</button></div></article>
-    <article class="card"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80" alt="Mixed microgreen salad bowl"><div class="card-body"><h3>Mixed Microgreens Bowl</h3><span class="price">₹90 / 50 g</span><p>A colourful mix for salads, smoothie bowls and garnishing.</p><button class="btn green" onclick="showInfo('mixed')">Nutrition & details</button></div></article>
-    <article class="card"><img src="https://images.unsplash.com/photo-1504545102780-26774c1bb073?auto=format&fit=crop&w=900&q=80" alt="Fresh mustard greens"><div class="card-body"><h3>Mustard Microgreens</h3><span class="price">₹70 / 50 g</span><p>A bold, peppery addition to sandwiches and salads.</p><button class="btn green" onclick="showInfo('mustard')">Nutrition & details</button></div></article>
+    <article class="card"><img src="images/radish-microgreens.jpeg" alt="Fresh radish microgreens"><div class="card-body"><h3>Radish Microgreens</h3><span class="price">₹85 / 50 g</span><p>Peppery flavour for salads, sandwiches and bowls.</p><button class="btn green" onclick="showInfo('radish')">Nutrition & details</button></div></article>
+    <article class="card"><div class="card-body"><h3>Sunflower Microgreens</h3><span class="price">₹75 / 50 g</span><p>Crunchy shoots with a mild, nutty taste.</p><button class="btn green" onclick="showInfo('sunflower')">Nutrition & details</button></div></article>
+    <article class="card"><img src="images/pea-shoots.jpeg" alt="Fresh pea shoots"><div class="card-body"><h3>Pea Shoots</h3><span class="price">₹85 / 50 g</span><p>Fresh, tender shoots for wraps and stir-fries.</p><button class="btn green" onclick="showInfo('pea')">Nutrition & details</button></div></article>
+    <article class="card"><img src="images/broccoli-microgreens.jpeg" alt="Broccoli microgreens and fresh greens"><div class="card-body"><h3>Broccoli Microgreens</h3><span class="price">₹110 / 50 g</span><p>Mild flavour that pairs well with salads and sandwiches.</p><button class="btn green" onclick="showInfo('broccoli')">Nutrition & details</button></div></article>
+    <article class="card"><div class="card-body"><h3>Mixed Microgreens Bowl</h3><span class="price">₹90 / 50 g</span><p>A colourful mix for salads, smoothie bowls and garnishing.</p><button class="btn green" onclick="showInfo('mixed')">Nutrition & details</button></div></article>
+    <article class="card"><div class="card-body"><h3>Mustard Microgreens</h3><span class="price">₹70 / 50 g</span><p>A bold, peppery addition to sandwiches and salads.</p><button class="btn green" onclick="showInfo('mustard')">Nutrition & details</button></div></article>
   </div>
 </section>
 
 <section class="section feature" id="mushrooms">
   <h2>Fresh Mushrooms</h2><p class="intro">Mushroom availability and pack sizes can be confirmed when you enquire.</p>
   <div class="grid">
-    <article class="card"><img src="https://images.unsplash.com/photo-1504545102780-26774c1bb073?auto=format&fit=crop&w=900&q=80" alt="Fresh white button mushrooms"><div class="card-body"><h3>Button Mushrooms</h3><p>Versatile mushrooms for curries, pizzas, pasta and stir-fries.</p><a class="btn green" href="https://wa.me/919834641071?text=Please%20share%20button%20mushroom%20availability%20and%20price." target="_blank" rel="noopener">Enquire for price</a></div></article>
-    <article class="card"><img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=900&q=80" alt="Fresh oyster mushrooms"><div class="card-body"><h3>Oyster Mushrooms</h3><p>Tender mushrooms suited to sautéing, soups and many Indian dishes.</p><a class="btn green" href="https://wa.me/919834641071?text=Please%20share%20oyster%20mushroom%20availability%20and%20price." target="_blank" rel="noopener">Enquire for price</a></div></article>
+    <article class="card"><img src="images/button-mushrooms.jpeg" alt="Fresh white button mushrooms"><div class="card-body"><h3>Button Mushrooms</h3><span class="price">₹50 / 200 g • ₹120 / 500 g</span><p>Versatile mushrooms for curries, pizzas, pasta and stir-fries.</p><a class="btn green" href="https://wa.me/919834641071?text=Please%20confirm%20button%20mushroom%20availability%20and%20price." target="_blank" rel="noopener">Order / enquire</a></div></article>
+    <article class="card"><img src="images/oyster-mushrooms.jpeg" alt="Fresh oyster mushrooms"><div class="card-body"><h3>Oyster Mushrooms</h3><span class="price">₹60 / 200 g • ₹140 / 500 g</span><p>Tender mushrooms suited to sautéing, soups and many Indian dishes.</p><a class="btn green" href="https://wa.me/919834641071?text=Please%20confirm%20oyster%20mushroom%20availability%20and%20price." target="_blank" rel="noopener">Order / enquire</a></div></article>
+  </div>
+</section>
+
+
+<section class="section" id="gallery">
+  <h2>Our Growing Setup</h2>
+  <p class="intro">A glimpse of our indoor microgreens growing racks and cultivation setup.</p>
+  <div class="grid">
+    <article class="card"><img src="images/growing-rack.jpeg" alt="Indoor racks with trays of growing microgreens"><div class="card-body"><h3>Carefully Grown Microgreens</h3><p>Trays are arranged on growing racks for an organised, space-conscious growing setup.</p></div></article>
   </div>
 </section>
 
